@@ -24,6 +24,14 @@ $rust\
 $terraform\
 """
 
+[profiles]
+repl = """
+$git_metrics\
+$directory\
+$git_branch\
+$git_status\
+"""
+
 [directory]
 style = "cyan"
 
