@@ -36,12 +36,6 @@ elif [ -f "$DIR/Yayfile" ] && [ "$(which pacman 2>/dev/null)" ]; then
 fi
 
 if [ "$OS" != "codespace" ]; then
-  installScript "Alacritty" alacritty
-else
-  installScript "Alacritty" alacritty install-terminfo
-fi
-
-if [ "$OS" != "codespace" ]; then
   installScript "Desktop Apps" desktop-apps
   installScript "1Password" op
   installScript "SSH" ssh
@@ -51,7 +45,6 @@ fi
 installScript "Git" git
 installScript "CLI Tools" cli-tools
 
-installScript "ASDF" asdf
 installScript "Fish" fish
 installScript "Powerline Fonts" powerline-fonts
 installScript "VIM" vim
