@@ -2,6 +2,7 @@ add_newline = false
 command_timeout = 200
 
 format = """
+${custom.worktree}\
 $directory\
 $git_branch\
 $git_status\
@@ -34,6 +35,14 @@ $git_status\
 
 [directory]
 style = "cyan"
+
+[custom.worktree]
+description = "Show parent dir name when inside a linked git worktree"
+when = '''test "$(git rev-parse --git-dir 2>/dev/null)" != "$(git rev-parse --git-common-dir 2>/dev/null)"'''
+command = '''basename "$(dirname "$(git rev-parse --show-toplevel)")"'''
+format = "[$output/]($style)"
+style = "cyan"
+shell = ["bash", "--norc", "--noprofile"]
 
 [git_branch]
 format = "[($symbol$branch)]($style)"
