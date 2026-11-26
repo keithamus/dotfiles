@@ -17,7 +17,7 @@
 
 [delta]
   light = false
-  side-by-side = true
+  side-by-side = false
   syntax-theme = Monokai Extended
 
 [alias]
@@ -79,9 +79,19 @@
   branch-wizard = "!f() { read -p 'Name this branch: ' name && [ -n \"$name\" ] && git checkout -b $name HEAD; }; f"
 
   # ~~Shorthands
-  b = branch 
+  b = branch
   br = !git b
   lbr = !git b --all
+
+  # Suggest a branch name from HEADs commit message
+  suggested-branch = "!f() { git log --format=%s | head -1 | tr -cs [:alnum:] "-" | tr [:upper:] [:lower:] | sed "s/-$//" | sed "s/^-//"; }; f"
+
+  #################################################
+  #### Protect/Unprotect branches from commits ####
+  #################################################
+
+  lock-branch = "!f() { local branch="$(git branch --show-current)" && mkdir -p ".git/locked-branches/" && touch ".git/locked-branches/$branch" && echo "$branch is locked from further commits"; }; f"
+  unlock-branch = "!f() { local branch="$(git branch --show-current)" && mkdir -p ".git/locked-branches/" && rm ".git/locked-branches/$branch" && "$branch is unlocked" || echo "$branch was already unlocked"; }; f"
 
   ######################
   #### Rebase/Merge ####
@@ -159,7 +169,6 @@
 
   # ~~Shorthands
   p = push
-  pf = !git push --force-with-lease
 
   #############
   #### Hub ####
@@ -172,7 +181,6 @@
   compare = "!f() { hub compare $@; }; f"
   create = "!f() { hub create $@; }; f"
   fork = "!f() { hub fork $@; }; f"
-  issue = "!f() { hub issue $@; }; f"
   pr = "!f() { hub pr $@; }; f"
   pull-request = "!f() { hub pull-request $@; }; f"
   release = "!f() { hub release $@; }; f"
@@ -189,7 +197,7 @@
 
 [commit]
   gpgsign = true
-  verbose = 2
+  #verbose = 2
 
 [apply]
   ignore-whitespace = 1
