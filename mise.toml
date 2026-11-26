@@ -1,0 +1,65 @@
+[vars]
+dotfiles = "{{ config_root }}"
+
+[dotfiles]
+"~/.config/mise/config.toml" = { source = "mise/config.toml" }
+"~/.config/nvim" = { source = "vim/config/nvim" }
+"~/.config/starship.toml" = { source = "starship/config/starship.toml" }
+"~/.config/ghostty/config" = { source = "ghostty/config" }
+"~/.tmux.conf" = { source = "tmux/tmux.conf" }
+"~/.config/herdr-app/keys.json" = { source = "herdr/keys.json" }
+"~/.config/herdr-app/layouts/tmux.json" = { source = "herdr/layouts/tmux.json" }
+"~/.config/herdr-app/mods/tmux-tabs" = { source = "herdr/mods/tmux-tabs" }
+"~/.config/git/config" = { source = "git/gitconfig" }
+"~/.config/fish/conf.d" = { source = "fish/conf.d", mode = "symlink-each" }
+"~/.config/fish/functions" = { source = "fish/functions", mode = "symlink-each" }
+
+[bootstrap.user]
+login_shell = "fish"
+
+[bootstrap.packages]
+aria2 = "latest"
+btop = "latest"
+ccache = "latest"
+colordiff = "latest"
+entr = "latest"
+esptool = "latest"
+ffmpeg = "latest"
+fio = "latest"
+fish = "latest"
+git = "latest"
+git-delta = "latest"
+gnupg = "latest"
+lcov = "latest"
+lld = "latest"
+ncdu = "latest"
+neovim = "latest"
+nmap = "latest"
+prettyping = "latest"
+ripgrep = "latest"
+rsync = "latest"
+syncthing = "latest"
+tmux = "latest"
+tree = "latest"
+wireguard-tools = "latest"
+"aur:1password-cli" = "latest"
+"aur:rename" = "latest"
+"aur:slack-desktop" = "latest"
+"pacman:ghostty" = "latest"
+"pacman:ttf-sourcecodepro-nerd" = "latest"
+"pacman:otf-monaspace" = "latest"
+"pacman:otf-monaspace-nerdfonts" = "latest"
+"apt:rename" = "latest"
+"pacman:flatpak" = "latest"
+"flatpak:com.github.tchx84.Flatseal" = "latest"
+"flatpak:org.kde.krita" = "latest"
+"flatpak:org.signal.Signal" = "latest"
+"flatpak:org.telegram.desktop" = "latest"
+"flatpak:org.videolan.VLC" = "latest"
+"flatpak:org.gnome.Fractal" = "latest"
+
+[tasks.bootstrap]
+run = [
+  '[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm',
+  '[ -e ~/.local/bin/herdr-app ] || { [ "$(uname -sm)" = "Darwin x86_64" ] && echo "herdr: no Intel Mac build, skipping"; } || { s=$(curl -fsSL https://releases.herdr.dev/app/install.sh) && sh -c "$s"; }',
+]

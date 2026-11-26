@@ -1,0 +1,183 @@
+[dotfiles]
+"~/.config/systemd/user/dev.mise.cargo-sweep.service.d/io.conf" = { content = "[Service]\nIOSchedulingClass=idle\n", permissions = "0644" }
+"~/.config/opendeck/plugins/dev.keith.omp.sdPlugin" = { source = "opendeck/dev.keith.omp.sdPlugin" }
+
+[bootstrap.packages]
+"pacman:7zip" = "latest"
+"pacman:prometheus-node-exporter" = "latest"
+"pacman:tidy" = "latest"
+"pacman:android-tools" = "latest"
+"pacman:compsize" = "latest"
+"pacman:gdb-dashboard" = "latest"
+"pacman:lldb" = "latest"
+"pacman:mold" = "latest"
+"pacman:mosh" = "latest"
+"pacman:mtr" = "latest"
+"pacman:pandoc-cli" = "latest"
+"pacman:perf" = "latest"
+"pacman:qmk" = "latest"
+"pacman:reptyr" = "latest"
+"pacman:restic" = "latest"
+"pacman:strace" = "latest"
+"pacman:tcpdump" = "latest"
+"pacman:termshark" = "latest"
+"pacman:valgrind" = "latest"
+"pacman:wl-clipboard" = "latest"
+"pacman:ananicy-cpp" = "latest"
+"pacman:cachyos-ananicy-rules" = "latest"
+"pacman:avahi" = "latest"
+"pacman:nss-mdns" = "latest"
+"pacman:cronie" = "latest"
+"pacman:openssh" = "latest"
+"pacman:bluez" = "latest"
+"pacman:cups" = "latest"
+"pacman:gparted" = "latest"
+"pacman:handbrake" = "latest"
+"pacman:libreoffice-fresh" = "latest"
+"pacman:libreoffice-fresh-en-gb" = "latest"
+"pacman:qbittorrent" = "latest"
+"pacman:steam" = "latest"
+"pacman:wine" = "latest"
+"pacman:winetricks" = "latest"
+"pacman:wireshark-qt" = "latest"
+"pacman:zathura" = "latest"
+"pacman:zathura-pdf-poppler" = "latest"
+"aur:1password" = "latest"
+"aur:buildcache" = "latest"
+"aur:csskit-bin" = "latest"
+"aur:firefox-nightly-bin" = "latest"
+"pacman:firefox" = "latest"
+"aur:firefox-beta-bin" = "latest"
+"aur:git-worktree-share" = "latest"
+"aur:google-chrome" = "latest"
+"aur:rasdaemon" = "latest"
+"aur:rr-git" = "latest"
+"aur:sysz" = "latest"
+"aur:vicinae-bin" = "latest"
+"aur:visual-studio-code-bin" = "latest"
+"aur:watchman-bin" = "latest"
+"aur:yubikey-manager-qt" = "latest"
+"flatpak:cc.arduino.IDE2" = "latest"
+"flatpak:com.google.Chrome" = "latest"
+"flatpak:com.obsproject.Studio" = "latest"
+"flatpak:com.prusa3d.PrusaSlicer" = "latest"
+"flatpak:io.beekeeperstudio.Studio" = "latest"
+"flatpak:io.github.flattool.Warehouse" = "latest"
+"flatpak:io.github.martchus.syncthingtray" = "latest"
+"flatpak:org.freecad.FreeCAD" = "latest"
+"flatpak:org.gnome.Boxes" = "latest"
+"flatpak:org.inkscape.Inkscape" = "latest"
+"flatpak:org.jellyfin.JellyfinDesktop" = "latest"
+"flatpak:org.openscad.OpenSCAD" = "latest"
+"flatpak:org.remmina.Remmina" = "latest"
+"flatpak:org.mozilla.thunderbird_esr" = "latest"
+"flatpak:com.discordapp.Discord" = "latest"
+"flatpak:com.github.finefindus.eyedropper" = "latest"
+"flatpak:im.riot.Riot" = "latest"
+"flatpak:org.audacityteam.Audacity" = "latest"
+
+[bootstrap.directories."/etc/ananicy.d/10-local"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/ananicy.d/10-local/10-local.types"]
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["ananicy-cpp"]
+content = """
+{"type": "compiler", "nice": 19, "sched": "batch", "ioclass": "best-effort", "ionice": 7}
+"""
+
+[bootstrap.files."/etc/ananicy.d/10-local/10-local.rules"]
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["ananicy-cpp"]
+content = """
+{"name": "make", "type": "compiler"}
+{"name": "ninja", "type": "compiler"}
+{"name": "cargo", "type": "compiler"}
+{"name": "rustc", "type": "compiler"}
+{"name": "sccache", "type": "compiler"}
+{"name": "clang", "type": "compiler"}
+{"name": "clang++", "type": "compiler"}
+{"name": "cc1", "type": "compiler"}
+{"name": "cc1plus", "type": "compiler"}
+{"name": "ld", "type": "compiler"}
+{"name": "ld.lld", "type": "compiler"}
+{"name": "lld", "type": "compiler"}
+{"name": "wasm-ld", "type": "compiler"}
+"""
+
+[bootstrap.files."/etc/sysctl.d/10-rr.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+kernel.perf_event_paranoid = 1
+"""
+
+[bootstrap.files."/etc/sysctl.d/90-git-fsmonitor.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+fs.inotify.max_user_watches = 1048576
+"""
+
+[bootstrap.files."/etc/security/limits.d/99-memlock.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+*    hard   memlock   unlimited
+*    soft   memlock   unlimited
+"""
+
+[bootstrap.files."/etc/udev/rules.d/52-arduino.rules"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+SUBSYSTEMS=="usb", KERNEL=="ttyUSB[0-9]*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="sensors/ftdi_%s{serial}"
+"""
+
+[bootstrap.services.ananicy-cpp]
+[bootstrap.services.avahi-daemon]
+[bootstrap.services.prometheus-node-exporter]
+[bootstrap.services.rasdaemon]
+[bootstrap.services.sshd]
+
+[bootstrap.linux.systemd.units.cargo-sweep]
+description = "Sweep stale cargo build artifacts in ~/Code"
+type = "oneshot"
+working_directory = "~/Code"
+environment = { PATH = "%h/.local/bin:/usr/local/bin:/usr/bin:/bin" }
+exec_start_pre = ["~/.local/bin/mise exec -- cargo-sweep sweep -t 2 -r %h/Code"]
+exec_start = "~/.local/bin/mise exec -- cargo-sweep sweep --installed -r %h/Code"
+nice = 19
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.cargo-sweep-daily]
+description = "Daily cargo sweep of ~/Code"
+on_calendar = "daily"
+persistent = true
+randomized_delay_sec = "30m"
+unit = "cargo-sweep"
+
+[bootstrap.linux.systemd.units.firefox-autopull]
+description = "Pull firefox-worktree-root"
+type = "oneshot"
+working_directory = "~/Code/firefox"
+exec_start = "/usr/bin/git fetch --all --prune"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.firefox-autopull-daily]
+description = "Run firefox pull daily at 8:00am"
+on_calendar = "*-*-* 08:00:00"
+persistent = true
+unit = "firefox-autopull"

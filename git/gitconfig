@@ -1,4 +1,5 @@
 [core]
+  editor = nvim
   pager = delta
   whitespace = trailing-space,space-before-tab,indent-with-non-tab,tabwidth=4
   compression = 0
@@ -195,10 +196,6 @@
   actions = "!f() { gh run list --branch $(git rev-parse --abbrev-ref HEAD); }; f"
 
 
-[commit]
-  gpgsign = true
-  #verbose = 2
-
 [apply]
   ignore-whitespace = 1
 
@@ -258,20 +255,18 @@
   insteadOf = http://github.com/
   insteadOf = https://github.com/
   
-[url "github.com:"]
+[url "git@github.com:"]
   insteadOf = git@github.com/
   insteadOf = github.com/
   insteadOf = git://github.com/
-  insteadOf = git@github.com:
   insteadOf = github.com:
   insteadOf = git://github.com: 
 
-[url "gist.github.com:"]
+[url "git@gist.github.com:"]
   insteadOf = git@gist.github.com/
   insteadOf = http://gist.github.com/
   insteadOf = https://gist.github.com/
   insteadOf = gist.github.com/
   insteadOf = git://gist.github.com/
-  insteadOf = git@gist.github.com:
   insteadOf = gist.github.com:
   insteadOf = git://gist.github.com: 

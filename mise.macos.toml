@@ -1,0 +1,63 @@
+[bootstrap.packages]
+"brew:node_exporter" = "latest"
+"brew:sevenzip" = "latest"
+"brew:tidy-html5" = "latest"
+"brew:rename" = "latest"
+"brew:watchman" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:android-platform-tools" = "latest"
+"brew-cask:arduino-ide" = "latest"
+"brew-cask:audacity" = "latest"
+"brew-cask:beekeeper-studio" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:element" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:firefox@nightly" = "latest"
+"brew-cask:font-monaspace" = "latest"
+"brew-cask:font-sauce-code-pro-nerd-font" = "latest"
+"brew-cask:freecad" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:handbrake-app" = "latest"
+"brew-cask:inkscape" = "latest"
+"brew-cask:krita" = "latest"
+"brew-cask:obs" = "latest"
+"brew-cask:prusaslicer" = "latest"
+"brew-cask:signal" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:telegram" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:wireshark-app" = "latest"
+"brew-cask:vlc" = "latest"
+"brew-cask:syncthing-app" = "latest"
+"brew-cask:utm" = "latest"
+"brew-cask:windows-app" = "latest"
+
+[bootstrap.macos.launchd.agents.cargo-sweep-daily]
+program = "~/.local/bin/mise"
+args = ["exec", "--", "sh", "-c", "cargo-sweep sweep -t 2 -r ~/Code && cargo-sweep sweep --installed -r ~/Code"]
+working_directory = "~/Code"
+environment = { PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+start_calendar_interval = { hour = 3, minute = 0 }
+process_type = "Background"
+nice = 19
+stdout_path = "~/Library/Logs/cargo-sweep.log"
+stderr_path = "~/Library/Logs/cargo-sweep.log"
+
+[bootstrap.macos.launchd.agents.firefox-autopull-daily]
+program = "/usr/bin/git"
+args = ["fetch", "--all", "--prune"]
+working_directory = "~/Code/firefox"
+start_calendar_interval = { hour = 8, minute = 0 }
+stdout_path = "~/Library/Logs/firefox-autopull.log"
+stderr_path = "~/Library/Logs/firefox-autopull.log"
+
+[bootstrap.macos.launchd.agents.node-exporter]
+program = "/usr/bin/env"
+args = ["node_exporter"]
+environment = { PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+run_at_load = true
+keep_alive_on_failure = true
+stdout_path = "~/Library/Logs/node-exporter.log"
+stderr_path = "~/Library/Logs/node-exporter.log"

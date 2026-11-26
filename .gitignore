@@ -1,7 +1,7 @@
 .DS_Store
 .AppleDouble
 .LSOverride
-Icon
+Icon?
 ._*
 .DocumentRevisions-V100
 .fseventsd
@@ -14,8 +14,8 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
-bitbar/plugins
-powerline-fonts/powerline
 *.zip
 *.lock.json
 lazy-lock.json
+.miserc.local.toml
+herdr/mods/*/gpui-kit.d.ts

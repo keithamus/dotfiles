@@ -2,23 +2,54 @@
 
 > These are my dotfiles. There are many like it but these are mine.
 
-## Setting up a new machine in 1 minute
+Managed with [mise dotfiles]. `mise.toml` declares dotfiles, packages, login
+shell and a bootstrap task.
 
-1. Fork this repo to your own GitHub account
-2. Visit https://macos-strap.herokuapp.com/strap.sh
-3. Authenticate with GitHub
-4. Run the downloaded script
-5. Wait a while
+This needs mise 2026.11.14 or newer. `mise/config.toml` is the global mise
+config (tools), linked into `~/.config/mise/config.toml`. fish activates mise
+first, from `fish/conf.d/00-mise.fish`, so tools it installs are on PATH for the
+rest of the shell startup.
 
-## Find out more
+`mise.arch.toml` holds packages and system setup for Arch Linux: files under
+`/etc`, system services and systemd user units.
 
-These dotfiles are setup to work with https://github.com/MikeMcQuaid/strap which is an awesome tool for setting up a new machine how tou want it.
+`mise.macos.toml` holds packages and system setup for Macs: Homebrew formulae
+and casks, and LaunchAgents for the same scheduled jobs and daemons.
 
-These dotfiles themselves are just a collection of install scripts which sometimes copy things into your folders, sometimes install stuff, and sometimes just set magical preferences. The dotfiles part is a lie. Shh, don't tell anyone, they won't read this far.
+Each of these two files loads only when its environment (`arch` or `macos`) is
+selected, so other hosts skip it.
 
-## Notes
+## New machine
 
- - You can re-run `./install.sh` as many times as you want. It will not do weird stuff (hopefully)
- - You can (re)install individual plugins by running the `install.sh` in their folder - e.g. `sh ~/.dotfiles/rust/install.sh`
+```sh
+curl https://mise.run | sh
+git clone https://github.com/keithamus/dotfiles ~/Code/dotfiles
+cd ~/Code/dotfiles
+mise trust
+echo 'env = ["arch"]' > .miserc.local.toml  # "arch" or "macos"; skip on other hosts
+mise bootstrap --dry-run
+mise bootstrap
+```
 
-[zip]: https://github.com/keithamus/dotfiles/archive/master.zip
+Personal git settings live in `~/.gitconfig`, which git reads after the shared
+`~/.config/git/config`. Use `--file` so `git config --global` does not write into
+this repo:
+
+```sh
+git config --file ~/.gitconfig user.name "Your Name"
+git config --file ~/.gitconfig user.email "you@example.com"
+
+# fish `gpk` pushes to the remote with this name (e.g. from `hub fork`)
+git config --file ~/.gitconfig github.user your-github-login  
+
+# once a signing key is set up
+git config --file ~/.gitconfig commit.gpgsign true 
+```
+
+## Day to day
+
+- `mise dot apply` after changing `[dotfiles]` entries or templates.
+- `mise dot status` to check for drift.
+- `mise bootstrap packages status` to compare declared packages with the machine.
+
+[mise dotfiles]: https://mise.jdx.dev/dotfiles.html
