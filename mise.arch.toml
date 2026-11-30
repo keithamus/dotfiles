@@ -28,6 +28,7 @@
 "pacman:cachyos-ananicy-rules" = "latest"
 "pacman:avahi" = "latest"
 "pacman:nss-mdns" = "latest"
+"pacman:kernel-modules-hook" = "latest"
 "pacman:cronie" = "latest"
 "pacman:openssh" = "latest"
 "pacman:bluez" = "latest"
