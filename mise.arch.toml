@@ -1,6 +1,7 @@
 [dotfiles]
 "~/.config/systemd/user/dev.mise.cargo-sweep.service.d/io.conf" = { content = "[Service]\nIOSchedulingClass=idle\n", permissions = "0644" }
 "~/.config/opendeck/plugins/dev.keith.omp.sdPlugin" = { source = "opendeck/dev.keith.omp.sdPlugin" }
+"~/.config/yay/config.json" = { source = "yay/config.json" }
 
 [bootstrap.packages]
 "pacman:7zip" = "latest"
