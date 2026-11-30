@@ -1,5 +1,9 @@
+set -l mise (path filter -x ~/.local/bin/mise /opt/homebrew/bin/mise /usr/bin/mise)[1]
+test -n "$mise"; or set mise (command -s mise)
+test -n "$mise"; or return
+
 if status is-interactive
-    ~/.local/bin/mise activate fish | source
+    $mise activate fish | source
 else
-    ~/.local/bin/mise activate fish --shims | source
+    $mise activate fish --shims | source
 end

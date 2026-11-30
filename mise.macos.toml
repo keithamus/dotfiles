@@ -35,7 +35,7 @@
 "brew-cask:windows-app" = "latest"
 
 [bootstrap.macos.launchd.agents.cargo-sweep-daily]
-program = "~/.local/bin/mise"
+program = "/opt/homebrew/bin/mise"
 args = ["exec", "--", "sh", "-c", "cargo-sweep sweep -t 2 -r ~/Code && cargo-sweep sweep --installed -r ~/Code"]
 working_directory = "~/Code"
 environment = { PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
