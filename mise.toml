@@ -8,8 +8,9 @@ dotfiles = "{{ config_root }}"
 "~/.config/ghostty/config" = { source = "ghostty/config" }
 "~/.tmux.conf" = { source = "tmux/tmux.conf" }
 "~/.config/herdr-app/keys.json" = { source = "herdr/keys.json" }
-"~/.config/herdr-app/layouts/tmux.json" = { source = "herdr/layouts/tmux.json" }
-"~/.config/herdr-app/mods/tmux-tabs" = { source = "herdr/mods/tmux-tabs" }
+"~/.config/herdr-app/layouts/minimal.json" = { source = "herdr/layouts/minimal.json" }
+"~/.config/herdr-app/mods/space-tree" = { source = "herdr/mods/space-tree" }
+"~/.config/herdr-app/mods/sidebar-head" = { source = "herdr/mods/sidebar-head" }
 "~/.config/git/config" = { source = "git/gitconfig" }
 "~/.config/fish/conf.d" = { source = "fish/conf.d", mode = "symlink-each" }
 "~/.config/fish/functions" = { source = "fish/functions", mode = "symlink-each" }

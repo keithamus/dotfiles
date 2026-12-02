@@ -14,7 +14,7 @@
           "id": "brand",
           "type": "block",
           "content": {
-            "mod": "workspace-chrome"
+            "mod": "sidebar-head"
           },
           "size": {
             "px": 30
@@ -22,49 +22,19 @@
           "window_drag": true
         },
         {
-          "id": "sidebar-lists",
-          "type": "column",
-          "children": [
-            {
-              "id": "spaces",
-              "type": "block",
-              "content": {
-                "mod": "spaces"
-              },
-              "size": {
-                "weight": 1
-              },
-              "min": 90
-            },
-            {
-              "id": "agents",
-              "type": "block",
-              "content": {
-                "mod": "agents"
-              },
-              "size": {
-                "weight": 1
-              },
-              "min": 90
-            }
-          ]
-        },
-        {
-          "id": "sidebar-footer",
+          "id": "spaces",
           "type": "block",
           "content": {
-            "mod": "workspace-chrome",
-            "props": {
-              "footer": true
-            }
+            "mod": "space-tree"
           },
           "size": {
-            "px": 69
-          }
+            "weight": 1
+          },
+          "min": 90
         }
       ],
       "size": {
-        "px": 268
+        "px": 300
       },
       "min": 44,
       "max": 480,
@@ -75,17 +45,6 @@
       "id": "work",
       "type": "column",
       "children": [
-        {
-          "id": "tabs",
-          "type": "block",
-          "content": {
-            "mod": "tmux-tabs"
-          },
-          "size": {
-            "px": 30
-          },
-          "window_drag": true
-        },
         {
           "id": "work-body",
           "type": "row",
@@ -159,16 +118,6 @@
           "divider": {
             "width": 1,
             "color": "border"
-          }
-        },
-        {
-          "id": "status",
-          "type": "block",
-          "content": {
-            "mod": "workspace-status"
-          },
-          "size": {
-            "px": 28
           }
         }
       ],
